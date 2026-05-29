@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>just for you 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Dancing+Script:wght@400;600;700&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blush: #f5d5d5;
+    --rose: #e8a0a0;
+    --deep-rose: #c96b6b;
+    --red-rose: #c0392b;
+    --cream: #fdf6f0;
+    --warm-white: #fffaf7;
+    --petal: #fce8e8;
+    --text-dark: #3a2a2a;
+    --text-mid: #7a5a5a;
+    --text-light: #b89090;
+    --gold: #d4a84b;
+    --lavender: #9b8fc0;
+    --sky: #6b8dc0;
+    --night: #2d2b5e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Lato', sans-serif; background: var(--cream); color: var(--text-dark); overflow-x: hidden; }
+
+  /* ─── PETAL RAIN ─── */
+  #petal-canvas { position: fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:999; }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    background: linear-gradient(160deg, #fff5f5 0%, #fde8d8 40%, #f5d5e8 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    position: relative; overflow: hidden; padding: 4rem 2rem 3rem;
+  }
+  #hero::before {
+    content:''; position:absolute; inset:0;
+    background:
+      radial-gradient(ellipse 60% 40% at 10% 20%, rgba(245,200,200,.4) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 40% at 90% 80%, rgba(220,180,230,.4) 0%, transparent 70%);
+  }
+
+  .hero-greeting {
+    font-family:'Lato',sans-serif; font-size:.8rem; letter-spacing:.15em;
+    color:var(--text-light); text-transform:uppercase; margin-bottom:1rem;
+    display:flex; align-items:center; gap:.5rem;
+  }
+  .hero-greeting::before, .hero-greeting::after { content:'✦'; color:var(--rose); font-size:.6rem; }
+
+  .hero-title {
+    font-family:'Playfair Display',serif; font-size:clamp(2rem,6vw,3.8rem);
+    font-weight:400; text-align:center; color:var(--text-dark); line-height:1.25; margin-bottom:.5rem;
+  }
+  .hero-title em { font-style:italic; color:var(--deep-rose); font-weight:600; }
+  .hero-sub { font-family:'Lato',sans-serif; font-size:.85rem; color:var(--text-light); letter-spacing:.08em; margin-bottom:2.5rem; }
+
+  /* ─── BOUQUET ─── */
+  .bouquet-wrap {
+    position:relative; width:min(520px,95vw); margin:0 auto 1.5rem;
+    animation: floatBouquet 4s ease-in-out infinite;
+  }
+  @keyframes floatBouquet {
+    0%,100% { transform:translateY(0) rotate(-1deg); }
+    50%      { transform:translateY(-14px) rotate(1deg); }
+  }
+  .bouquet-wrap svg {
+    width:100%;
+    height:auto;
+    filter:drop-shadow(0 24px 44px rgba(180,60,60,.28));
+    transform: scaleX(1.26);
+    transform-origin: 50% 50%;
+  }
+  /* Swap bouquet heads (roses -> sunflower assets) without disturbing layout. */
+  .rose-art { display: none; }
+  .sunflower-art { display: block; }
+  .sunflower-art { filter: drop-shadow(0 6px 10px rgba(0,0,0,.18)); }
+  /* Animate only the rose itself, not its translate/scale positioning (keeps petals on stems). */
+  .rose-head { transform-box: fill-box; transform-origin:50% 100%; animation:roseSway 3.5s ease-in-out infinite; }
+  @keyframes roseSway {
+    0%,100%{ transform:rotate(-1.5deg); }
+    50%    { transform:rotate(1.5deg); }
+  }
+
+  /* sticky note on bouquet */
+  .bouquet-sticky {
+    position:absolute; top: -10px; right: -20px;
+    background:#fff9c4;
+    padding:.7rem .9rem;
+    width:clamp(160px,30vw,200px);
+    box-shadow: 3px 4px 12px rgba(0,0,0,.15), inset 0 -1px 0 rgba(0,0,0,.05);
+    transform:rotate(4deg);
+    font-family:'Dancing Script',cursive;
+    font-size:.82rem; color:#5a4a20; line-height:1.55;
+    z-index:10;
+  }
+  .bouquet-sticky::before {
+    content:'';
+    position:absolute; top:0; left:50%; transform:translateX(-50%);
+    width:28px; height:8px;
+    background:rgba(180,160,80,.45);
+    border-radius:0 0 4px 4px;
+  }
+  .bouquet-sticky .sticky-heart { color:#c96b6b; font-size:1rem; display:block; text-align:right; margin-top:.3rem; }
+
+  /* sticky notes near letter section border */
+  .letter-sticky-notes{
+    position:absolute;
+    top:8px;
+    left:0;
+    right:0;
+    height:auto;
+    pointer-events:none;
+    z-index:12;
+  }
+  .letter-sticky-note{
+    position:absolute;
+    background:#fff9c4;
+    padding:.7rem .9rem;
+    width:clamp(190px,28vw,260px);
+    box-shadow: 3px 4px 12px rgba(0,0,0,.15), inset 0 -1px 0 rgba(0,0,0,.05);
+    font-family:'Dancing Script',cursive;
+    font-size:.9rem;
+    color:#5a4a20;
+    line-height:1.55;
+    border-radius:3px;
+  }
+  .letter-sticky-note::before{
+    content:'';
+    position:absolute; top:0; left:50%; transform:translateX(-50%);
+    width:30px; height:8px;
+    background:rgba(180,160,80,.45);
+    border-radius:0 0 4px 4px;
+  }
+  .letter-sticky-note.a{ left:10%; transform:rotate(-5deg); }
+  .letter-sticky-note.b{ left:50%; transform:translateX(-50%) rotate(3deg); }
+  .letter-sticky-note.c{ right:8%; transform:rotate(6deg); }
+
+  .scroll-hint { display:flex; flex-direction:column; align-items:center; gap:.5rem; font-family:'Lato',sans-serif; font-size:.75rem; color:var(--text-light); letter-spacing:.1em; animation:fadeUpDown 2s ease-in-out infinite; }
+  .scroll-hint svg { width:20px; opacity:.5; }
+  @keyframes fadeUpDown { 0%,100%{ opacity:.6; transform:translateY(0); } 50%{ opacity:1; transform:translateY(4px); } }
+
+  /* corner florals */
+  .corner-floral { position:absolute; opacity:.3; pointer-events:none; }
+  .corner-floral.tl{ top:0; left:0; width:180px; }
+  .corner-floral.tr{ top:0; right:0; width:180px; transform:scaleX(-1); }
+  .corner-floral.bl{ bottom:0; left:0; width:160px; transform:scaleY(-1); }
+  .corner-floral.br{ bottom:0; right:0; width:160px; transform:scale(-1); }
+
+  /* ─── SCRAPBOOK ─── */
+  #scrapbook {
+    min-height:100vh;
+    background:linear-gradient(170deg,#fdf0e0 0%,#fde8e8 50%,#f0e8f8 100%);
+    position:relative; padding:5rem 2rem 5rem 7rem; overflow:hidden;
+  }
+  #scrapbook::before {
+    content:''; position:absolute; inset:0;
+    background-image:
+      repeating-linear-gradient(0deg,transparent,transparent 29px,rgba(180,140,140,.08) 30px),
+      repeating-linear-gradient(90deg,transparent,transparent 29px,rgba(180,140,140,.04) 30px);
+    background-size:30px 30px;
+  }
+  .scrapbook-title { font-family:'Playfair Display',serif; font-size:clamp(2rem,5vw,3rem); font-weight:400; color:var(--text-dark); margin-bottom:.5rem; }
+  .scrapbook-title em { color:var(--deep-rose); font-style:italic; }
+  .scrapbook-subtitle { font-family:'Dancing Script',cursive; font-size:1.1rem; color:var(--text-mid); margin-bottom:3rem; }
+  .polaroid-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2rem; max-width:900px; }
+  .polaroid { background:rgba(255,255,255,.88); padding:1rem 1rem .6rem; border-radius:14px; box-shadow:3px 4px 18px rgba(0,0,0,.12); cursor:pointer; transition:transform .3s ease,box-shadow .3s ease, filter .3s ease; position:relative; border:1px solid rgba(255,255,255,.8); }
+  .polaroid::before{ content:''; position:absolute; inset:0; border-radius:14px; pointer-events:none; background:radial-gradient(120% 100% at 20% 15%, rgba(255,255,255,.9), rgba(255,255,255,0) 55%); opacity:.7; }
+  .polaroid:nth-child(1){ transform:rotate(-3deg); }
+  .polaroid:nth-child(2){ transform:rotate(1.5deg) translateY(-8px); }
+  .polaroid:nth-child(3){ transform:rotate(-1deg) translateY(5px); }
+  .polaroid:nth-child(4){ transform:rotate(2deg) translateY(10px); }
+  .polaroid:nth-child(5){ transform:rotate(-2.5deg); }
+  .polaroid:nth-child(6){ transform:rotate(1deg) translateY(-5px); }
+  .polaroid:hover{ transform:rotate(0deg) translateY(-10px) scale(1.03) !important; box-shadow:10px 16px 38px rgba(0,0,0,.16); filter:saturate(1.03); z-index:10; }
+  .polaroid-media{ position:relative; width:100%; aspect-ratio:1; overflow:hidden; border-radius:12px; background:linear-gradient(135deg,var(--blush) 0%,#e8d8f0 100%); box-shadow:3px 6px 18px rgba(0,0,0,.1); border:1px solid rgba(255,255,255,.75); }
+  .polaroid-img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; opacity:0; transform:scale(1.02); transition:transform .8s cubic-bezier(.2,.9,.2,1), opacity .25s ease, filter .5s; }
+  .polaroid.has-img .polaroid-img{ opacity:1; }
+  .polaroid:hover .polaroid-img{ transform:scale(1.07); filter:saturate(1.06); }
+  .polaroid-img-placeholder { position:relative; width:100%; aspect-ratio:1; overflow:hidden; border-radius:12px; background:linear-gradient(135deg,var(--blush) 0%,#e8d8f0 100%); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.5rem; color:var(--text-light); font-size:.7rem; letter-spacing:.05em; text-align:center; padding:.7rem; box-shadow:3px 6px 18px rgba(0,0,0,.1); border:1px solid rgba(255,255,255,.75); }
+  .polaroid-img-placeholder img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; transform:scale(1.02); filter:saturate(1.04); }
+  .polaroid:hover .polaroid-img-placeholder img{ transform:scale(1.07); transition:transform .8s cubic-bezier(.2,.9,.2,1); }
+  .polaroid-img-placeholder svg{ position:relative; z-index:2; }
+  .polaroid-img-placeholder.has-img{ padding:0; }
+  .polaroid-img-placeholder.has-img svg{ display:none; }
+  .polaroid-img-placeholder svg { width:28px; opacity:.5; }
+  .polaroid-caption { font-family:'Dancing Script',cursive; font-size:.95rem; color:var(--text-mid); text-align:center; padding:.5rem 0 .2rem; }
+  .clip { position:absolute; top:-14px; left:50%; transform:translateX(-50%); width:14px; height:28px; border:2.5px solid #b0b0b0; border-radius:6px 6px 0 0; border-bottom:none; }
+  .clip::after { content:''; position:absolute; top:3px; left:50%; transform:translateX(-50%); width:6px; height:18px; border:2px solid #c0c0c0; border-radius:4px 4px 0 0; border-bottom:none; }
+  .washi { position:absolute; height:18px; width:60px; opacity:.7; border-radius:2px; }
+  .washi-1 { background:repeating-linear-gradient(45deg,#f5a0a0,#f5a0a0 4px,#ffd0d0 4px,#ffd0d0 8px); top:-8px; left:calc(50% - 30px); }
+  .washi-2 { background:repeating-linear-gradient(-45deg,#a0c8f5,#a0c8f5 4px,#d0e8ff 4px,#d0e8ff 8px); top:-8px; left:calc(50% - 30px); }
+  .washi-3 { background:repeating-linear-gradient(45deg,#f5d0a0,#f5d0a0 4px,#fff0d0 4px,#fff0d0 8px); top:-8px; left:calc(50% - 30px); }
+
+  /* ─── STARS ─── */
+  #stars {
+    min-height:60vh;
+    background:linear-gradient(160deg,#1a1840 0%,#2d2b5e 40%,#3d2560 70%,#5d3a2a 100%);
+    position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding:5rem 2rem; overflow:hidden;
+  }
+  #stars::before {
+    content:''; position:absolute; inset:0;
+    background-image:
+      radial-gradient(circle 1px at 15% 25%,rgba(255,255,255,.8) 0%,transparent 50%),
+      radial-gradient(circle 1.5px at 45% 15%,rgba(255,255,255,.6) 0%,transparent 50%),
+      radial-gradient(circle 1px at 70% 35%,rgba(255,255,255,.9) 0%,transparent 50%),
+      radial-gradient(circle 1px at 85% 70%,rgba(255,255,255,.7) 0%,transparent 50%),
+      radial-gradient(circle 1.5px at 30% 75%,rgba(255,255,255,.5) 0%,transparent 50%),
+      radial-gradient(circle 1px at 55% 85%,rgba(255,255,255,.8) 0%,transparent 50%),
+      radial-gradient(circle 1px at 10% 60%,rgba(255,255,255,.6) 0%,transparent 50%),
+      radial-gradient(circle 1.5px at 92% 20%,rgba(255,255,255,.7) 0%,transparent 50%),
+      radial-gradient(circle 1px at 20% 45%,rgba(255,255,255,.9) 0%,transparent 50%);
+  }
+  .stars-hint { font-family:'Playfair Display',serif; font-size:clamp(1.3rem,3vw,1.8rem); color:rgba(255,255,255,.9); text-align:center; margin-bottom:3rem; font-style:italic; }
+  .floating-items { display:flex; gap:3rem; flex-wrap:wrap; justify-content:center; position:relative; z-index:2; margin-bottom:3rem; }
+  .star-item,.jar-item { cursor:pointer; transition:transform .3s; position:relative; animation:floatItem 3s ease-in-out infinite; }
+  .star-item:nth-child(2){ animation-delay:.7s; }
+  .star-item:nth-child(4){ animation-delay:1.4s; }
+  .jar-item{ animation-delay:.4s; }
+  .jar-item:nth-child(3){ animation-delay:1.1s; }
+  .jar-item:nth-child(5){ animation-delay:1.8s; }
+  @keyframes floatItem { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-10px);} }
+  .star-item:hover,.jar-item:hover{ transform:scale(1.2) !important; }
+  .star-item svg,.jar-item svg{ width:52px; height:52px; filter:drop-shadow(0 0 12px rgba(255,220,150,.6)); }
+  .message-card { background:rgba(255,255,255,.93); border-radius:16px; padding:2rem 2.5rem; max-width:420px; text-align:center; box-shadow:0 8px 40px rgba(0,0,0,.3); position:relative; z-index:2; display:none; animation:popIn .4s cubic-bezier(.34,1.56,.64,1); }
+  .message-card.show{ display:block; }
+  @keyframes popIn { from{opacity:0;transform:scale(.8) translateY(20px);} to{opacity:1;transform:scale(1) translateY(0);} }
+  .message-card p { font-family:'Playfair Display',serif; font-size:1.1rem; font-style:italic; color:var(--text-dark); line-height:1.7; }
+  .message-card .heart-deco{ color:var(--deep-rose); font-size:1.3rem; display:block; margin-top:.8rem; }
+  .keep-going-btn { margin-top:2.5rem; background:var(--deep-rose); color:white; border:none; padding:.8rem 2.2rem; border-radius:50px; font-family:'Dancing Script',cursive; font-size:1.2rem; cursor:pointer; display:flex; align-items:center; gap:.5rem; box-shadow:0 4px 20px rgba(200,100,100,.4); transition:transform .2s,box-shadow .2s; position:relative; z-index:2; }
+  .keep-going-btn:hover{ transform:translateY(-3px); box-shadow:0 8px 30px rgba(200,100,100,.5); }
+
+  /* ─── JOURNEY ─── */
+  #journey {
+    min-height:100vh;
+    background:linear-gradient(170deg,#fdf6f0 0%,#f5e8f5 50%,#e8f0fd 100%);
+    position:relative; padding:5rem 2rem 5rem 7rem; overflow:hidden;
+  }
+  .journey-title { font-family:'Playfair Display',serif; font-size:clamp(1.8rem,4vw,2.8rem); color:var(--text-dark); margin-bottom:.5rem; }
+  .journey-title em{ color:var(--deep-rose); font-style:italic; }
+  .journey-sub { font-family:'Dancing Script',cursive; font-size:1rem; color:var(--text-mid); margin-bottom:3.5rem; }
+
+  /* ── Progress timeline ── */
+  .timeline { position:relative; max-width:820px; }
+
+  /* background track */
+  .timeline::before {
+    content:''; position:absolute;
+    left:200px; top:0; bottom:0; width:3px;
+    background:rgba(180,140,140,.18);
+    border-radius:4px;
+  }
+
+  /* filled progress bar */
+  .timeline-progress {
+    position:absolute;
+    left:200px; top:0;
+    width:3px; height:0%;
+    background:linear-gradient(to bottom,var(--rose),var(--lavender),var(--sky),var(--rose));
+    border-radius:4px;
+    transition:height .05s linear;
+    z-index:1;
+  }
+
+  .milestone {
+    display:grid;
+    grid-template-columns:200px 60px 1fr;
+    align-items:center;
+    margin-bottom:3.5rem;
+    position:relative;
+  }
+
+  /* image */
+  .milestone-img-wrap { position:relative; width:170px; height:120px; overflow:hidden; border-radius:10px; background:rgba(255,255,255,.55); border:1px solid rgba(255,255,255,.7); box-shadow:3px 4px 18px rgba(0,0,0,.12); transform:rotate(var(--tilt,0deg)); transition:opacity .5s, transform .45s cubic-bezier(.34,1.56,.64,1), box-shadow .45s; }
+  .milestone-img { width:100%; height:100%; object-fit:cover; border-radius:10px; display:block; transform:scale(1.02); transition:transform .7s cubic-bezier(.2,.9,.2,1), filter .5s; }
+  .milestone.active .milestone-img-wrap,
+  .milestone.done .milestone-img-wrap { transform:rotate(var(--tilt,0deg)) translateY(-2px) scale(1.03); box-shadow:6px 10px 26px rgba(0,0,0,.14); }
+  .milestone.active .milestone-img,
+  .milestone.done .milestone-img { transform:scale(1.06); filter:saturate(1.05); }
+  .milestone-img-placeholder { position:absolute; inset:0; background:linear-gradient(135deg,var(--blush) 0%,#d8e8f8 100%); border-radius:10px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.4rem; color:var(--text-light); font-size:.65rem; text-align:center; padding:.5rem; }
+  .milestone-img-placeholder svg{ width:24px; opacity:.5; }
+  .milestone-img-wrap.has-img .milestone-img-placeholder { display:none; }
+
+  /* dot column */
+  .milestone-dot-col { display:flex; align-items:center; justify-content:center; position:relative; z-index:2; }
+  .milestone-dot {
+    width:20px; height:20px; border-radius:50%;
+    background:white;
+    border:3px solid var(--deep-rose);
+    box-shadow:0 0 0 5px rgba(200,100,100,.12);
+    transition:background .4s, transform .4s, box-shadow .4s;
+    position:relative; z-index:3;
+  }
+  /* loading ring around dot */
+  .milestone-dot-col::before {
+    content:''; position:absolute;
+    width:32px; height:32px;
+    border-radius:50%;
+    border:2px solid transparent;
+    border-top-color:var(--deep-rose);
+    opacity:0;
+    transition:opacity .3s;
+    animation:spinRing 1s linear infinite;
+    z-index:2;
+  }
+  @keyframes spinRing{ to{ transform:rotate(360deg); } }
+
+  /* activated states */
+  .milestone.active .milestone-dot-col::before { opacity:.6; }
+  .milestone.done .milestone-dot-col::before { opacity:0 !important; animation:none !important; }
+  .milestone.done .milestone-dot { background:var(--deep-rose); transform:scale(1.1); box-shadow:0 0 0 6px rgba(200,100,100,.2), 0 0 14px rgba(200,100,100,.4); }
+
+  /* text */
+  .milestone-content { padding-left:.5rem; }
+  .milestone-num { font-family:'Lato',sans-serif; font-size:.65rem; letter-spacing:.12em; color:var(--text-light); text-transform:uppercase; margin-bottom:.2rem; }
+  .milestone-title { font-family:'Playfair Display',serif; font-size:1.15rem; font-weight:600; color:var(--text-dark); margin-bottom:.4rem; opacity:.35; transition:opacity .5s; }
+  .milestone-desc { font-family:'Lato',sans-serif; font-size:.82rem; color:var(--text-mid); line-height:1.65; max-width:300px; opacity:.35; transition:opacity .5s; }
+  .milestone.active .milestone-title,
+  .milestone.active .milestone-desc,
+  .milestone.done .milestone-title,
+  .milestone.done .milestone-desc { opacity:1; }
+
+  /* image dim until done */
+  .milestone-img-wrap { opacity:.4; }
+  .milestone.done .milestone-img-wrap,
+  .milestone.active .milestone-img-wrap { opacity:1; }
+  /* little scrapbook-ish tilt variety */
+  .milestone:nth-of-type(1) .milestone-img-wrap{ --tilt:-2deg; }
+  .milestone:nth-of-type(2) .milestone-img-wrap{ --tilt:2deg; }
+  .milestone:nth-of-type(3) .milestone-img-wrap{ --tilt:-1.5deg; }
+  .milestone:nth-of-type(4) .milestone-img-wrap{ --tilt:1.6deg; }
+  .milestone:nth-of-type(5) .milestone-img-wrap{ --tilt:-2.2deg; }
+  .milestone:nth-of-type(6) .milestone-img-wrap{ --tilt:2.2deg; }
+
+  /* ─── LETTER MODAL ─── */
+  /* Section just holds the envelope, letter pops in a fixed overlay */
+  #letter-section {
+    min-height:70vh;
+    background:linear-gradient(160deg,#fdf8f2 0%,#f8f0f8 100%);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding:6.2rem 2rem 5rem; position:relative; overflow:hidden;
+  }
+  .letter-intro{ font-family:'Dancing Script',cursive; font-size:1.2rem; color:var(--text-mid); margin-bottom:.5rem; }
+  .letter-you-made-it{ font-family:'Playfair Display',serif; font-size:clamp(1.4rem,3vw,2rem); color:var(--text-dark); margin-bottom:3rem; text-align:center; }
+  .letter-you-made-it em{ color:var(--deep-rose); font-style:italic; }
+
+  /* Envelope */
+  .envelope-wrap { position:relative; width:min(320px,85vw); cursor:pointer; user-select:none; }
+  .envelope-body { background:#f5e6c8; border-radius:4px 4px 8px 8px; width:100%; aspect-ratio:1.6; position:relative; overflow:hidden; box-shadow:0 8px 32px rgba(0,0,0,.18),inset 0 1px 2px rgba(255,255,255,.6); transition:transform .3s ease; }
+  .envelope-wrap:hover .envelope-body:not(.opened-env){ transform:translateY(-4px); }
+  .env-bottom{ position:absolute; bottom:0; left:0; right:0; height:60%; clip-path:polygon(0 100%,50% 30%,100% 100%); background:#e8d4a8; }
+  .env-left{ position:absolute; left:0; top:0; bottom:0; width:55%; clip-path:polygon(0 0,100% 50%,0 100%); background:#edd8b0; }
+  .env-right{ position:absolute; right:0; top:0; bottom:0; width:55%; clip-path:polygon(100% 0,0 50%,100% 100%); background:#e2cc9a; }
+  .env-top{ position:absolute; top:0; left:0; right:0; height:55%; clip-path:polygon(0 0,50% 70%,100% 0); background:#ddc898; transform-origin:top center; transition:transform .6s cubic-bezier(.4,0,.2,1); z-index:10; }
+  .envelope-wrap.open .env-top{ transform:rotateX(180deg); }
+  .wax-seal{ position:absolute; bottom:30px; left:50%; transform:translateX(-50%); width:44px; height:44px; background:radial-gradient(circle,#c0392b 0%,#8b1a1a 100%); border-radius:50%; display:flex; align-items:center; justify-content:center; color:rgba(255,255,255,.8); font-size:.9rem; box-shadow:0 2px 8px rgba(0,0,0,.25); z-index:5; transition:opacity .3s; }
+  .envelope-wrap.open .wax-seal{ opacity:0; }
+
+  .tap-hint{ font-family:'Lato',sans-serif; font-size:.75rem; color:var(--text-light); letter-spacing:.08em; margin-top:1rem; display:flex; align-items:center; gap:.4rem; justify-content:center; }
+  .footer-note{ position:absolute; bottom:1.2rem; font-family:'Lato',sans-serif; font-size:.65rem; color:var(--text-light); letter-spacing:.06em; }
+
+  /* ── LETTER MODAL OVERLAY ── */
+  #letter-modal {
+    display:none;
+    position:fixed; inset:0; z-index:2000;
+    background:rgba(40,20,20,.65);
+    backdrop-filter:blur(4px);
+    align-items:center; justify-content:center;
+    padding:1.5rem;
+    overflow-y:auto;
+  }
+  #letter-modal.show{ display:flex; animation:modalFadeIn .4s ease; }
+  @keyframes modalFadeIn{ from{opacity:0;} to{opacity:1;} }
+
+  .letter-modal-inner {
+    position:relative;
+    width:min(520px,95vw);
+    max-height:90vh;
+    overflow-y:auto;
+    background:white;
+    border-radius:12px;
+    padding:2.5rem 2.5rem 2rem;
+    box-shadow:0 20px 60px rgba(0,0,0,.35);
+    animation:letterSlideUp .5s cubic-bezier(.34,1.56,.64,1);
+  }
+  @keyframes letterSlideUp{ from{opacity:0;transform:translateY(40px) scale(.95);} to{opacity:1;transform:translateY(0) scale(1);} }
+
+  /* ruled lines */
+  .letter-modal-inner::before {
+    content:''; position:absolute; inset:0;
+    background:repeating-linear-gradient(transparent,transparent 27px,rgba(100,150,220,.1) 28px);
+    border-radius:12px; pointer-events:none;
+  }
+
+  /* close button */
+  .letter-close {
+    position:sticky; top:0; float:right;
+    width:32px; height:32px; border-radius:50%;
+    background:var(--blush); border:none;
+    color:var(--deep-rose); font-size:1.1rem;
+    cursor:pointer; display:flex; align-items:center; justify-content:center;
+    box-shadow:0 2px 8px rgba(0,0,0,.1);
+    transition:background .2s, transform .2s;
+    z-index:10; margin-left:auto; margin-bottom:.5rem;
+    flex-shrink:0;
+  }
+  .letter-close:hover{ background:var(--rose); color:white; transform:scale(1.1); }
+
+  .letter-content { font-family:'Dancing Script',cursive; font-size:1.05rem; color:var(--text-dark); line-height:1.8; position:relative; z-index:1; clear:both; }
+  .letter-content .letter-dear { font-size:1.2rem; color:var(--deep-rose); margin-bottom:.8rem; display:block; }
+  .letter-content .letter-sign { margin-top:1.2rem; text-align:right; color:var(--deep-rose); font-size:1.05rem; display:block; }
+  .letter-deco-line { text-align:center; color:var(--rose); font-size:1.2rem; letter-spacing:.4em; margin:.8rem 0; }
+
+  /* ─── FADE-IN UTIL ─── */
+  .fade-in { opacity:0; transform:translateY(24px); transition:opacity .7s ease,transform .7s ease; }
+  .fade-in.visible{ opacity:1; transform:translateY(0); }
+
+  /* ─── SECTION TAG ─── */
+  .section-tag{ position:absolute; left:.8rem; top:4rem; }
+  .sticky-note { background:var(--blush); padding:.4rem .7rem; border-radius:4px; box-shadow:2px 3px 8px rgba(0,0,0,.1); }
+
+  /* ─── RESPONSIVE ─── */
+  @media(max-width:680px){
+    #scrapbook,#journey{ padding-left:1.5rem; }
+    .section-tag{ display:none; }
+    /* On phones, stack sticky notes so they don't cover the letter intro. */
+    .letter-sticky-notes{
+      position:relative;
+      top:0;
+      height:auto;
+      margin: -1.2rem auto 1.2rem;
+      padding: 0 1rem;
+      z-index:1;
+    }
+    .letter-sticky-note{
+      position:relative;
+      left:auto; right:auto;
+      transform:rotate(-1.5deg);
+      width:min(340px, 92vw);
+      margin:.65rem auto 0;
+    }
+    .letter-sticky-note.b{ transform:rotate(1.2deg); }
+    .letter-sticky-note.c{ transform:rotate(-.8deg); }
+    .polaroid-grid{ grid-template-columns:repeat(2,1fr); gap:1.2rem; }
+    .timeline::before,.timeline-progress{ left:130px; }
+    .milestone{ grid-template-columns:130px 40px 1fr; }
+    .milestone-img-wrap{ width:120px; height:90px; }
+  }
+  @media(max-width:480px){
+    .polaroid-grid{ grid-template-columns:1fr 1fr; }
+    .milestone{ grid-template-columns:1fr; gap:.7rem; }
+    .milestone-img-wrap{ width:100%; height:160px; }
+    .timeline::before,.timeline-progress{ left:0; display:none; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="petal-canvas"></canvas>
+
+<!-- ════════════ HERO – ROSE BOUQUET ════════════ -->
+<section id="hero">
+
+  <svg class="corner-floral tl" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <line x1="20" y1="20" x2="80" y2="80" stroke="#c8a880" stroke-width="1.5" opacity=".3"/>
+    <line x1="50" y1="12" x2="80" y2="80" stroke="#c8a880" stroke-width="1.5" opacity=".3"/>
+    <circle cx="20" cy="20" r="12" fill="#e8a0a0" opacity=".6"/>
+    <circle cx="50" cy="12" r="8" fill="#f5c0c0" opacity=".5"/>
+    <circle cx="12" cy="55" r="9" fill="#d4a84b" opacity=".4"/>
+    <ellipse cx="35" cy="38" rx="7" ry="4" fill="#ffd0d0" opacity=".5" transform="rotate(30 35 38)"/>
+  </svg>
+  <svg class="corner-floral tr" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <line x1="20" y1="20" x2="80" y2="80" stroke="#c8a880" stroke-width="1.5" opacity=".3"/>
+    <circle cx="20" cy="20" r="12" fill="#e8a0a0" opacity=".6"/>
+    <circle cx="50" cy="12" r="8" fill="#f5c0c0" opacity=".5"/>
+    <circle cx="12" cy="55" r="9" fill="#d4a84b" opacity=".4"/>
+    <ellipse cx="35" cy="38" rx="7" ry="4" fill="#ffd0d0" opacity=".5" transform="rotate(30 35 38)"/>
+  </svg>
+
+  <p class="hero-greeting">Virtual flowers for you since real flowers would be hard to explain as you are out with Sherin</p>
+  <h1 class="hero-title">i hope you like this<br><em>beautiful</em></h1>
+  <p class="hero-sub">a little something made just for you ✦</p>
+
+  <!-- LARGE ROSE BOUQUET SVG -->
+  <div class="bouquet-wrap">
+
+    <!-- sticky note -->
+    <div class="bouquet-sticky">
+      I hope you know that you have made a lasting impact on my life. I will never forget how special and amazing you are — and I hope you never do either.
+      <span class="sticky-heart">♡</span>
+    </div>
+
+    <svg viewBox="0 0 520 580" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- Rich red rose gradients -->
+        <radialGradient id="rg1" cx="45%" cy="35%" r="60%"><stop offset="0%" stop-color="#ff6b6b"/><stop offset="40%" stop-color="#d42020"/><stop offset="100%" stop-color="#7a0a0a"/></radialGradient>
+        <radialGradient id="rg2" cx="50%" cy="30%" r="60%"><stop offset="0%" stop-color="#ff8080"/><stop offset="45%" stop-color="#c91e1e"/><stop offset="100%" stop-color="#820f0f"/></radialGradient>
+        <radialGradient id="rg3" cx="40%" cy="40%" r="55%"><stop offset="0%" stop-color="#e83535"/><stop offset="50%" stop-color="#b81818"/><stop offset="100%" stop-color="#6e0808"/></radialGradient>
+        <radialGradient id="rg4" cx="55%" cy="35%" r="58%"><stop offset="0%" stop-color="#ff7070"/><stop offset="40%" stop-color="#cc2424"/><stop offset="100%" stop-color="#780e0e"/></radialGradient>
+        <radialGradient id="rg5" cx="45%" cy="40%" r="55%"><stop offset="0%" stop-color="#f05050"/><stop offset="45%" stop-color="#bf1a1a"/><stop offset="100%" stop-color="#720808"/></radialGradient>
+        <!-- Petal highlight gradient -->
+        <radialGradient id="phl" cx="40%" cy="20%" r="65%"><stop offset="0%" stop-color="rgba(255,180,180,0.55)"/><stop offset="100%" stop-color="rgba(255,80,80,0)"/></radialGradient>
+        <!-- Deep center -->
+        <radialGradient id="ctr" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#5a0808"/><stop offset="60%" stop-color="#3a0404"/><stop offset="100%" stop-color="#200202"/></radialGradient>
+        <!-- Leaf gradient -->
+        <linearGradient id="leaf1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#6ab54a"/><stop offset="100%" stop-color="#2d6e1a"/></linearGradient>
+        <linearGradient id="leaf2" x1="100%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#5aa440"/><stop offset="100%" stop-color="#286018"/></linearGradient>
+        <!-- Wrap gradient -->
+        <linearGradient id="wrap1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fde8f0"/><stop offset="100%" stop-color="#f5c0d0"/></linearGradient>
+        <linearGradient id="wrap2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fff0f5"/><stop offset="100%" stop-color="#fad8e8"/></linearGradient>
+        <!-- Shadows -->
+        <filter id="rshadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="rgba(80,0,0,0.35)"/></filter>
+        <filter id="softglow" x="-15%" y="-15%" width="130%" height="130%"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <filter id="deepshadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="2" dy="6" stdDeviation="8" flood-color="rgba(60,0,0,0.4)"/></filter>
+      </defs>
+
+      <!-- ══════════════════════════════════════════ -->
+      <!--   STEMS – fanning out from bouquet grip  -->
+      <!-- ══════════════════════════════════════════ -->
+      <g stroke="#3d6b2e" fill="none" stroke-linecap="round">
+        <!-- back stems first (darkest) -->
+        <path d="M260 500 Q244 444 220 384 Q198 328 195 268 Q192 230 180 186" stroke-width="2.8" stroke="#2e5222" opacity=".7"/>
+        <path d="M260 500 Q272 448 280 392 Q286 340 282 286 Q276 250 235 214" stroke-width="2.8" stroke="#2e5222" opacity=".7"/>
+        <path d="M260 500 Q240 464 224 420 Q208 378 208 332 Q210 295 220 262" stroke-width="3" stroke="#345a25" opacity=".8"/>
+        <!-- mid stems -->
+        <path d="M260 500 Q252 462 242 420 Q232 384 232 344 Q234 310 240 252" stroke-width="3.2" stroke="#3d6b2e"/>
+        <path d="M260 500 Q272 464 286 426 Q302 390 306 352 Q310 316 302 250" stroke-width="3" stroke="#3d6b2e"/>
+        <path d="M260 500 Q240 472 226 434 Q214 398 210 360 Q206 326 208 292 Q210 260 195 224" stroke-width="3.2" stroke="#3a6829"/>
+        <path d="M260 500 Q280 472 298 444 Q316 416 318 388 Q320 360 318 334 Q316 304 292 234" stroke-width="3" stroke="#3a6829"/>
+        <!-- front stems (tallest roses) -->
+        <path d="M260 500 Q250 470 238 440 Q224 404 220 372 Q216 340 218 310 Q220 280 218 224" stroke-width="3.5" stroke="#456e32"/>
+        <path d="M260 500 Q266 472 274 438 Q282 406 280 374 Q278 344 276 318 Q274 292 274 240" stroke-width="3.5" stroke="#456e32"/>
+        <path d="M260 500 Q282 476 304 452 Q328 428 334 398 Q340 368 342 340 Q344 310 344 286 Q344 258 344 226" stroke-width="3.2" stroke="#456e32"/>
+      </g>
+
+      <!-- ══════════════════════════════════════ -->
+      <!--   LEAVES scattered along stems       -->
+      <!-- ══════════════════════════════════════ -->
+      <g opacity=".9">
+        <!-- leaf helper: teardrop path leaves -->
+        <path d="M215 430 Q198 415 192 400 Q200 405 215 430Z" fill="url(#leaf1)"/>
+        <path d="M215 430 Q208 412 218 400 Q218 412 215 430Z" fill="url(#leaf2)" opacity=".7"/>
+
+        <path d="M300 420 Q318 406 322 390 Q314 396 300 420Z" fill="url(#leaf1)"/>
+        <path d="M300 420 Q307 404 298 391 Q298 404 300 420Z" fill="url(#leaf2)" opacity=".7"/>
+
+        <path d="M208 370 Q188 360 183 344 Q193 350 208 370Z" fill="url(#leaf1)"/>
+        <path d="M208 370 Q203 352 214 342 Q212 353 208 370Z" fill="url(#leaf2)" opacity=".6"/>
+
+        <path d="M310 362 Q330 353 334 337 Q323 344 310 362Z" fill="url(#leaf1)"/>
+        <path d="M310 362 Q315 345 305 337 Q305 346 310 362Z" fill="url(#leaf2)" opacity=".6"/>
+
+        <path d="M220 312 Q200 302 196 287 Q206 293 220 312Z" fill="url(#leaf1)"/>
+        <path d="M220 312 Q215 295 226 286 Q224 296 220 312Z" fill="url(#leaf2)" opacity=".6"/>
+
+        <path d="M298 308 Q316 299 319 284 Q310 291 298 308Z" fill="url(#leaf1)"/>
+        <path d="M298 308 Q302 291 293 284 Q292 292 298 308Z" fill="url(#leaf2)" opacity=".6"/>
+
+        <path d="M238 265 Q221 258 218 244 Q227 249 238 265Z" fill="url(#leaf1)"/>
+        <path d="M274 260 Q291 253 293 239 Q284 245 274 260Z" fill="url(#leaf1)"/>
+      </g>
+
+      <!-- ══════════════════════════════════════════ -->
+      <!--   ROSE HELPER: each rose = proper petals  -->
+      <!--   using bezier curved paths               -->
+      <!-- ══════════════════════════════════════════ -->
+
+      <!-- ── ROSE BACK ROW (smallest, darkest) ── -->
+
+      <!-- Rose B1 – back far left, stem ends at ~225,190 -->
+      <g transform="translate(180,186) rotate(-12) scale(0.58)" filter="url(#rshadow)"><g class="rose-head" style="animation-delay:0s">
+        <image class="sunflower-art" href="img/02319%20Sunflower.png" x="-60" y="-60" width="120" height="120" preserveAspectRatio="xMidYMid meet"/>
+        <g class="rose-art">
+        <g opacity=".82">
+          <path d="M0,0 C-22,-8 -30,-28 -18,-40 C-8,-50 8,-46 12,-34 C16,-22 8,-8 0,0Z" fill="url(#rg3)"/>
+          <path d="M0,0 C8,-8 28,-10 36,-24 C42,-36 34,-50 22,-48 C10,-46 4,-34 0,0Z" fill="url(#rg5)"/>
+          <path d="M0,0 C10,6 18,24 8,36 C-2,46 -18,42 -22,30 C-26,18 -14,6 0,0Z" fill="url(#rg3)"/>
+          <path d="M0,0 C-8,8 -28,10 -36,-4 C-44,-18 -36,-34 -24,-34 C-12,-34 -4,-18 0,0Z" fill="url(#rg4)"/>
+          <path d="M0,0 C6,-14 24,-18 30,-8 C36,2 28,18 14,18 C4,18 -2,8 0,0Z" fill="url(#rg2)"/>
+          <path d="M0,0 C-6,-16 -24,-20 -28,-10 C-32,2 -22,16 -10,14 C0,12 4,4 0,0Z" fill="url(#rg4)"/>
+          <path d="M0,0 C10,14 8,30 -2,34 C-12,38 -24,28 -22,16 C-20,4 -8,-2 0,0Z" fill="url(#rg5)"/>
+        </g>
+        <circle cx="0" cy="0" r="10" fill="url(#rg3)" opacity=".95"/>
+        <circle cx="0" cy="0" r="6" fill="url(#ctr)"/>
+        <circle cx="-1" cy="-1" r="3" fill="#2a0404" opacity=".8"/>
+        <ellipse cx="0" cy="14" rx="9" ry="5" fill="#4a7a32" opacity=".9"/>
+        <ellipse cx="9" cy="12" rx="8" ry="4" fill="#5a8a3a" transform="rotate(35 9 12)" opacity=".8"/>
+        <ellipse cx="-9" cy="12" rx="8" ry="4" fill="#5a8a3a" transform="rotate(-35 -9 12)" opacity=".8"/>
+        </g>
+      </g></g>
+
+      <!-- Rose B2 – back center-left, stem ends at ~258,210 -->
+      <g transform="translate(235,214) rotate(-6) scale(0.62)" filter="url(#rshadow)"><g class="rose-head" style="animation-delay:.35s">
+        <image class="sunflower-art" href="img/02319%20Sunflower.png" x="-60" y="-60" width="120" height="120" preserveAspectRatio="xMidYMid meet"/>
+        <g class="rose-art">
+        <g opacity=".84">
+          <path d="M0,0 C-20,-10 -26,-32 -12,-42 C0,-52 16,-44 16,-30 C16,-18 6,-6 0,0Z" fill="url(#rg4)"/>
+          <path d="M0,0 C10,-6 32,-4 36,-18 C40,-32 28,-46 14,-42 C2,-38 -2,-22 0,0Z" fill="url(#rg2)"/>
+          <path d="M0,0 C12,8 16,28 4,38 C-8,48 -24,40 -24,26 C-24,12 -10,2 0,0Z" fill="url(#rg5)"/>
+          <path d="M0,0 C-10,8 -30,6 -36,-8 C-42,-22 -32,-38 -18,-36 C-6,-34 0,-18 0,0Z" fill="url(#rg3)"/>
+          <path d="M0,0 C8,-14 26,-16 30,-4 C34,8 24,22 10,20 C-2,18 -4,6 0,0Z" fill="url(#rg1)"/>
+          <path d="M0,0 C16,10 18,30 6,38 C-6,46 -22,36 -18,22 C-14,10 -4,2 0,0Z" fill="url(#rg4)"/>
+        </g>
+        <circle cx="0" cy="0" r="11" fill="url(#rg3)" opacity=".95"/>
+        <circle cx="0" cy="0" r="7" fill="url(#ctr)"/>
+        <circle cx="-1" cy="-1" r="3.5" fill="#260303" opacity=".85"/>
+        <ellipse cx="0" cy="15" rx="10" ry="5.5" fill="#4a7a32" opacity=".9"/>
+        <ellipse cx="10" cy="12" rx="9" ry="4.5" fill="#5a8a3a" transform="rotate(38 10 12)" opacity=".8"/>
+        <ellipse cx="-10" cy="12" rx="9" ry="4.5" fill="#5a8a3a" transform="rotate(-38 -10 12)" opacity=".8"/>
+        </g>
+      </g></g>
+
+      <!-- Rose B3 – back center-right, stem ends at ~208,245 -->
+      <g transform="translate(220,262) rotate(4) scale(0.60)" filter="url(#rshadow)"><g class="rose-head" style="animation-delay:.7s">
+        <image class="sunflower-art" href="img/02319%20Sunflower.png" x="-60" y="-60" width="120" height="120" preserveAspectRatio="xMidYMid meet"/>
+        <g class="rose-art">
+        <g opacity=".83">
+          <path d="M0,0 C-24,-6 -30,-26 -16,-38 C-4,-48 12,-42 14,-28 C16,-16 6,-4 0,0Z" fill="url(#rg2)"/>
+          <path d="M0,0 C12,-4 32,-8 34,-22 C36,-36 22,-48 8,-42 C-4,-36 -4,-18 0,0Z" fill="url(#rg5)"/>
+          <path d="M0,0 C8,10 10,30 -2,40 C-14,48 -28,40 -26,24 C-24,10 -10,2 0,0Z" fill="url(#rg3)"/>
+          <path d="M0,0 C-12,6 -32,2 -36,-12 C-40,-26 -28,-40 -14,-36 C-2,-32 2,-16 0,0Z" fill="url(#rg4)"/>
+          <path d="M0,0 C4,-16 22,-20 28,-8 C34,4 24,18 10,16 C0,14 -2,6 0,0Z" fill="url(#rg1)"/>
+          <path d="M0,0 C14,8 18,28 6,36 C-6,44 -22,32 -16,18 C-12,8 -4,0 0,0Z" fill="url(#rg5)"/>
+        </g>
+        <circle cx="0" cy="0" r="10" fill="url(#rg4)" opacity=".95"/>
+        <circle cx="0" cy="0" r="6" fill="url(#ctr)"/>
+        <circle cx="-1" cy="-1" r="3" fill="#280404" opacity=".8"/>
+        <ellipse cx="0" cy="14" rx="9" ry="5" fill="#4a7a32" opacity=".9"/>
+        <ellipse cx="9" cy="11" rx="8" ry="4" fill="#5a8a3a" transform="rotate(36 9 11)" opacity=".8"/>
+        <ellipse cx="-9" cy="11" rx="8" ry="4" fill="#5a8a3a" transform="rotate(-36 -9 11)" opacity=".8"/>
+        </g>
+      </g></g>
+
+      <!-- Rose B4 – back far right, stem ends at ~264,244 -->
+      <g transform="translate(332,244) rotate(14) scale(0.57)" filter="url(#rshadow)"><g class="rose-head" style="animation-delay:1.05s">
+        <image class="sunflower-art" href="img/02319%20Sunflower.png" x="-60" y="-60" width="120" height="120" preserveAspectRatio="xMidYMid meet"/>
+        <g class="rose-art">
+        <g opacity=".81">
+          <path d="M0,0 C-18,-12 -22,-34 -8,-44 C4,-52 18,-44 18,-30 C18,-18 8,-4 0,0Z" fill="url(#rg5)"/>
+          <path d="M0,0 C10,-8 30,-8 34,-22 C38,-36 26,-50 12,-44 C0,-40 -2,-22 0,0Z" fill="url(#rg3)"/>
+          <path d="M0,0 C14,6 20,26 8,36 C-4,46 -20,38 -20,24 C-20,10 -8,2 0,0Z" fill="url(#rg4)"/>
+          <path d="M0,0 C-8,10 -26,10 -32,-4 C-38,-18 -28,-36 -14,-34 C-4,-32 2,-16 0,0Z" fill="url(#rg2)"/>
+          <path d="M0,0 C6,-14 24,-18 30,-6 C36,6 26,20 12,18 C2,16 -2,6 0,0Z" fill="url(#rg1)"/>
+        </g>
+        <circle cx="0" cy="0" r="9" fill="url(#rg3)" opacity=".95"/>
+        <circle cx="0" cy="0" r="5.5" fill="url(#ctr)"/>
+        <circle cx="-1" cy="-1" r="2.8" fill="#240202" opacity=".8"/>
+        <ellipse cx="0" cy="13" rx="8" ry="4.5" fill="#4a7a32" opacity=".9"/>
+        <ellipse cx="8" cy="11" rx="7" ry="3.5" fill="#5a8a3a" transform="rotate(34 8 11)" opacity=".8"/>
+        <ellipse cx="-8" cy="11" rx="7" ry="3.5" fill="#5a8a3a" transform="rotate(-34 -8 11)" opacity=".8"/>
+        </g>
+      </g></g>
+
+      <!-- ── ROSE MID ROW ── -->
+
+      <!-- Rose M1 – mid far left, stem ends at ~218,215 -->
+      <g transform="translate(195,224) rotate(-10) scale(0.70)" filter="url(#rshadow)"><g class="rose-head" style="animation-delay:.2s">
+        <image class="sunflower-art" href="img/02319%20Sunflower.png" x="-60" y="-60" width="120" height="120" preserveAspectRatio="xMidYMid meet"/>
+        <g class="rose-art">
+        <g opacity=".88">
+          <path d="M0,0 C-26,-8 -34,-32 -18,-46 C-4,-58 16,-50 18,-34 C20,-20 8,-4 0,0Z" fill="url(#rg4)"/>
+          <path d="M0,0 C10,-10 34,-12 40,-28 C46,-44 32,-58 16,-52 C4,-46 -2,-28 0,0Z" fill="url(#rg2)"/>
+          <path d="M0,0 C14,8 20,32 6,44 C-8,54 -26,44 -26,28 C-26,12 -10,2 0,0Z" fill="url(#rg5)"/>
+          <path d="M0,0 C-10,12 -32,12 -40,-4 C-48,-20 -36,-40 -20,-38 C-6,-36 0,-18 0,0Z" fill="url(#rg3)"/>
+          <path d="M0,0 C8,-18 30,-22 36,-8 C42,6 30,24 14,22 C2,20 -4,8 0,0Z" fill="url(#rg1)"/>
+          <path d="M0,0 C-6,-20 -26,-26 -32,-12 C-38,2 -26,20 -10,18 C2,16 6,4 0,0Z" fill="url(#rg5)"/>
+          <path d="M0,0 C16,12 20,34 6,44 C-6,52 -22,42 -18,26 C-14,12 -4,2 0,0Z" fill="url(#rg3)"/>
+        </g>
+        <circle cx="0" cy="0" r="14" fill="url(#rg4)" opacity=".95"/>
+        <circle cx="0" cy="0" r="9" fill="url(#ctr)"/>
+        <circle cx="-1.5" cy="-1.5" r="4.5" fill="#220202" opacity=".85"/>
+        <ellipse cx="0" cy="18" rx="12" ry="6" fill="#4a7a32" opacity=".9"/>
+        <ellipse cx="12" cy="15" rx="10" ry="5" fill="#5a8a3a" transform="rotate(38 12 15)" opacity=".8"/>
+        <ellipse cx="-12" cy="15" rx="10" ry="5" fill="#5a8a3a" transform="rotate(-38 -12 15)" opacity=".8"/>
+        </g>
+      </g></g>
+
+      <!-- Rose M2 – mid left-center, stem ends at ~244,238 -->
+      <g transform="translate(240,252) rotate(-4) scale(0.76)" filter="url(#rshadow)"><g class="rose-head" style="animation-delay:.55s">
+        <image class="sunflower-art" href="img/02319%20Sunflower.png" x="-60" y="-60" width="120" height="120" preserveAspectRatio="xMidYMid meet"/>
+        <g class="rose-art">
+        <g opacity=".9">
+          <path d="M0,0 C-28,-10 -36,-36 -20,-50 C-6,-62 16,-52 18,-34 C20,-18 6,-4 0,0Z" fill="url(#rg3)"/>
+          <path d="M0,0 C12,-10 38,-10 44,-28 C50,-46 34,-62 16,-54 C2,-48 -4,-28 0,0Z" fill="url(#rg1)"/>
+          <path d="M0,0 C16,10 22,36 6,48 C-10,58 -28,48 -26,30 C-24,14 -8,2 0,0Z" fill="url(#rg4)"/>
+          <path d="M0,0 C-12,12 -36,12 -44,-6 C-52,-24 -38,-44 -22,-42 C-8,-40 -2,-20 0,0Z" fill="url(#rg5)"/>
+          <path d="M0,0 C8,-20 32,-26 38,-10 C44,6 32,26 14,24 C2,22 -4,10 0,0Z" fill="url(#rg2)"/>
+          <path d="M0,0 C-10,-22 -32,-28 -36,-12 C-40,6 -24,24 -8,20 C4,18 8,6 0,0Z" fill="url(#rg4)"/>
+          <path d="M0,0 C18,12 22,36 8,46 C-6,54 -26,42 -20,26 C-16,12 -4,2 0,0Z" fill="url(#rg5)"/>
+        </g>
+        <!-- petal highlight -->
+        <ellipse cx="-8" cy="-16" rx="18" ry="12" fill="url(#phl)" opacity=".6" transform="rotate(-20)"/>
+        <circle cx="0" cy="0" r="15" fill="url(#rg3)" opacity=".95"/>
+        <circle cx="0" cy="0" r="10" fill="url(#ctr)"/>
+        <circle cx="-2" cy="-2" r="5" fill="#1e0202" opacity=".9"/>
+        <ellipse cx="0" cy="20" rx="13" ry="7" fill="#4a7a32" opacity=".9"/>
+        <ellipse cx="13" cy="16" rx="11" ry="5.5" fill="#5a8a3a" transform="rotate(38 13 16)" opacity=".8"/>
+        <ellipse cx="-13" cy="16" rx="11" ry="5.5" fill="#5a8a3a" transform="rotate(-38 -13 16)" opacity=".8"/>
+        </g>
+      </g></g>
+
+      <!-- Rose M3 – mid right-center, stem ends at ~265,240 -->
+      <g transform="translate(302,250) rotate(7) scale(0.74)" filter="url(#rshadow)"><g class="rose-head" style="animation-delay:.9s">
+        <image class="sunflower-art" href="img/02319%20Sunflower.png" x="-60" y="-60" width="120" height="120" preserveAspectRatio="xMidYMid meet"/>
+        <g class="rose-art">
+        <g opacity=".9">
+          <path d="M0,0 C-26,-12 -32,-38 -14,-50 C0,-60 18,-50 18,-32 C18,-16 6,-2 0,0Z" fill="url(#rg1)"/>
+          <path d="M0,0 C14,-8 36,-12 40,-28 C44,-44 30,-58 14,-52 C2,-46 -2,-26 0,0Z" fill="url(#rg4)"/>
+          <path d="M0,0 C16,8 22,32 8,44 C-6,56 -24,46 -24,28 C-24,12 -8,2 0,0Z" fill="url(#rg2)"/>
+          <path d="M0,0 C-10,12 -32,14 -40,-2 C-48,-18 -36,-38 -20,-36 C-6,-34 0,-16 0,0Z" fill="url(#rg3)"/>
+          <path d="M0,0 C10,-18 32,-22 36,-6 C40,10 28,26 12,22 C0,20 -4,8 0,0Z" fill="url(#rg5)"/>
+          <path d="M0,0 C-8,-22 -28,-28 -34,-12 C-40,4 -26,22 -10,18 C2,16 6,4 0,0Z" fill="url(#rg3)"/>
+          <path d="M0,0 C18,10 22,34 8,44 C-4,52 -22,40 -18,24 C-14,10 -2,2 0,0Z" fill="url(#rg4)"/>
+        </g>
+        <ellipse cx="8" cy="-14" rx="18" ry="12" fill="url(#phl)" opacity=".55" transform="rotate(20)"/>
+        <circle cx="0" cy="0" r="14" fill="url(#rg2)" opacity=".95"/>
+        <circle cx="0" cy="0" r="9" fill="url(#ctr)"/>
+        <circle cx="-1.5" cy="-1.5" r="4.5" fill="#200202" opacity=".9"/>
+        <ellipse cx="0" cy="19" rx="12" ry="6.5" fill="#4a7a32" opacity=".9"/>
+        <ellipse cx="12" cy="15" rx="11" ry="5" fill="#5a8a3a" transform="rotate(36 12 15)" opacity=".8"/>
+        <ellipse cx="-12" cy="15" rx="11" ry="5" fill="#5a8a3a" transform="rotate(-36 -12 15)" opacity=".8"/>
+        </g>
+      </g></g>
+
+      <!-- Rose M4 – mid far right, stem ends at ~252,228 -->
+      <g transform="translate(292,234) rotate(12) scale(0.68)" filter="url(#rshadow)"><g class="rose-head" style="animation-delay:1.25s">
+        <image class="sunflower-art" href="img/02319%20Sunflower.png" x="-60" y="-60" width="120" height="120" preserveAspectRatio="xMidYMid meet"/>
+        <g class="rose-art">
+        <g opacity=".87">
+          <path d="M0,0 C-24,-10 -30,-34 -14,-46 C0,-56 16,-48 16,-30 C16,-16 6,-2 0,0Z" fill="url(#rg5)"/>
+          <path d="M0,0 C12,-8 34,-10 38,-26 C42,-42 28,-54 12,-48 C0,-42 -2,-24 0,0Z" fill="url(#rg3)"/>
+          <path d="M0,0 C14,8 18,30 4,42 C-10,52 -26,44 -24,26 C-22,10 -8,2 0,0Z" fill="url(#rg4)"/>
+          <path d="M0,0 C-10,10 -30,10 -36,-6 C-42,-22 -30,-40 -14,-38 C-2,-36 2,-18 0,0Z" fill="url(#rg2)"/>
+          <path d="M0,0 C8,-16 28,-20 32,-6 C36,8 24,22 10,20 C0,18 -4,6 0,0Z" fill="url(#rg1)"/>
+          <path d="M0,0 C-6,-18 -24,-24 -28,-10 C-32,4 -20,20 -6,16 C4,14 6,4 0,0Z" fill="url(#rg5)"/>
+        </g>
+        <circle cx="0" cy="0" r="13" fill="url(#rg5)" opacity=".95"/>
+        <circle cx="0" cy="0" r="8.5" fill="url(#ctr)"/>
+        <circle cx="-1.5" cy="-1.5" r="4" fill="#220202" opacity=".85"/>
+        <ellipse cx="0" cy="17" rx="11" ry="6" fill="#4a7a32" opacity=".9"/>
+        <ellipse cx="11" cy="14" rx="10" ry="5" fill="#5a8a3a" transform="rotate(36 11 14)" opacity=".8"/>
+        <ellipse cx="-11" cy="14" rx="10" ry="5" fill="#5a8a3a" transform="rotate(-36 -11 14)" opacity=".8"/>
+        </g>
+      </g></g>
+
+      <!-- ── FRONT HERO ROSES (biggest, fullest) ── -->
+
+      <!-- Rose F1 – front left, stem ends at ~240,215 -->
+      <g transform="translate(218,224) rotate(-8) scale(0.92)" filter="url(#deepshadow)"><g class="rose-head" style="animation-delay:.15s">
+        <image class="sunflower-art" href="img/02319%20Sunflower.png" x="-70" y="-70" width="140" height="140" preserveAspectRatio="xMidYMid meet"/>
+        <g class="rose-art">
+        <g opacity=".95">
+          <!-- outer ring 8 petals -->
+          <path d="M0,0 C-30,-12 -40,-42 -20,-58 C-4,-70 20,-58 22,-38 C24,-20 8,-4 0,0Z" fill="url(#rg3)"/>
+          <path d="M0,0 C14,-14 42,-14 48,-34 C54,-54 36,-70 16,-62 C0,-54 -4,-30 0,0Z" fill="url(#rg1)"/>
+          <path d="M0,0 C18,12 26,40 8,56 C-10,70 -32,56 -30,34 C-28,14 -8,2 0,0Z" fill="url(#rg5)"/>
+          <path d="M0,0 C-12,16 -38,16 -48,-4 C-58,-24 -44,-48 -24,-46 C-8,-44 -2,-22 0,0Z" fill="url(#rg4)"/>
+          <path d="M0,0 C10,-22 36,-28 44,-10 C52,8 36,30 16,28 C2,26 -6,10 0,0Z" fill="url(#rg2)"/>
+          <path d="M0,0 C-12,-24 -38,-30 -44,-12 C-50,6 -34,28 -14,24 C2,20 8,6 0,0Z" fill="url(#rg4)"/>
+          <path d="M0,0 C22,14 28,42 10,56 C-6,68 -28,52 -22,30 C-18,12 -4,2 0,0Z" fill="url(#rg3)"/>
+          <path d="M0,0 C-20,18 -44,14 -50,-4 C-56,-22 -40,-44 -20,-40 C-6,-36 -2,-16 0,0Z" fill="url(#rg5)"/>
+          <!-- mid ring 6 petals -->
+          <path d="M0,0 C-22,-8 -28,-30 -12,-40 C2,-50 18,-38 16,-22 C14,-10 4,0 0,0Z" fill="#c02020" opacity=".92"/>
+          <path d="M0,0 C10,-8 30,-8 32,-22 C34,-36 20,-48 6,-40 C-4,-34 -4,-18 0,0Z" fill="#b81818" opacity=".92"/>
+          <path d="M0,0 C14,6 18,26 4,36 C-10,44 -26,34 -22,18 C-18,4 -4,-2 0,0Z" fill="#cc2828" opacity=".92"/>
+          <path d="M0,0 C-8,10 -26,10 -32,-4 C-38,-18 -26,-34 -12,-30 C-2,-26 2,-12 0,0Z" fill="#b81818" opacity=".92"/>
+          <path d="M0,0 C6,-14 22,-18 26,-4 C30,10 18,22 6,20 C-2,18 -4,6 0,0Z" fill="#c42020" opacity=".92"/>
+          <path d="M0,0 C-4,-14 -18,-20 -22,-8 C-26,4 -14,16 -2,12 C4,10 4,4 0,0Z" fill="#b81818" opacity=".92"/>
+          <!-- inner -->
+          <path d="M0,0 C-14,-6 -18,-20 -6,-26 C4,-32 14,-22 12,-12 C10,-4 4,2 0,0Z" fill="#a01212"/>
+          <path d="M0,0 C8,-4 18,-4 20,-14 C22,-22 12,-30 2,-24 C-4,-20 -4,-10 0,0Z" fill="#981010"/>
+          <path d="M0,0 C10,4 12,18 2,22 C-8,26 -18,16 -14,8 C-10,0 -2,-2 0,0Z" fill="#a41414"/>
+          <path d="M0,0 C-4,8 -14,10 -18,2 C-22,-6 -14,-16 -4,-12 C2,-10 2,-4 0,0Z" fill="#981010"/>
+        </g>
+        <ellipse cx="-6" cy="-20" rx="22" ry="14" fill="url(#phl)" opacity=".65" transform="rotate(-25)"/>
+        <circle cx="0" cy="0" r="16" fill="url(#rg3)" opacity=".97"/>
+        <circle cx="0" cy="0" r="11" fill="url(#ctr)"/>
+        <circle cx="-2" cy="-2" r="5.5" fill="#1a0101" opacity=".95"/>
+        <ellipse cx="0" cy="22" rx="15" ry="8" fill="#4a7a32" opacity=".95"/>
+        <ellipse cx="16" cy="18" rx="13" ry="6" fill="#5a8a3a" transform="rotate(40 16 18)" opacity=".85"/>
+        <ellipse cx="-16" cy="18" rx="13" ry="6" fill="#5a8a3a" transform="rotate(-40 -16 18)" opacity=".85"/>
+        </g>
+      </g></g>
+
+      <!-- Rose F2 – front center (HERO – biggest rose), stem ends at ~261,228 -->
+      <g transform="translate(274,240) rotate(2) scale(1.0)" filter="url(#deepshadow)"><g class="rose-head" style="animation-delay:.6s">
+        <image class="sunflower-art" href="img/02319%20Sunflower.png" x="-76" y="-76" width="152" height="152" preserveAspectRatio="xMidYMid meet"/>
+        <g class="rose-art">
+        <g opacity=".97">
+          <!-- outermost ring -->
+          <path d="M0,0 C-32,-14 -44,-48 -22,-64 C-6,-76 22,-64 24,-40 C26,-20 8,-2 0,0Z" fill="url(#rg1)"/>
+          <path d="M0,0 C16,-14 46,-16 52,-38 C58,-60 40,-76 18,-66 C2,-58 -4,-32 0,0Z" fill="url(#rg3)"/>
+          <path d="M0,0 C20,14 28,46 8,62 C-12,76 -38,60 -34,36 C-30,14 -8,2 0,0Z" fill="url(#rg2)"/>
+          <path d="M0,0 C-14,18 -44,18 -54,-4 C-64,-26 -48,-54 -26,-50 C-8,-46 -2,-22 0,0Z" fill="url(#rg5)"/>
+          <path d="M0,0 C12,-24 42,-30 50,-10 C58,10 40,34 18,30 C2,26 -6,10 0,0Z" fill="url(#rg4)"/>
+          <path d="M0,0 C-14,-26 -44,-32 -50,-12 C-56,8 -38,32 -14,26 C2,22 8,8 0,0Z" fill="url(#rg2)"/>
+          <path d="M0,0 C26,14 32,48 10,62 C-10,74 -36,56 -28,32 C-22,10 -4,0 0,0Z" fill="url(#rg5)"/>
+          <path d="M0,0 C-22,20 -50,16 -56,-4 C-62,-24 -46,-50 -22,-44 C-4,-38 0,-16 0,0Z" fill="url(#rg3)"/>
+          <!-- mid ring -->
+          <path d="M0,0 C-24,-10 -32,-36 -14,-48 C2,-58 22,-44 20,-26 C18,-10 6,-2 0,0Z" fill="#c82222" opacity=".93"/>
+          <path d="M0,0 C12,-10 36,-10 38,-28 C40,-44 24,-56 8,-48 C-4,-42 -4,-22 0,0Z" fill="#bc1a1a" opacity=".93"/>
+          <path d="M0,0 C16,8 20,32 4,44 C-12,54 -30,40 -26,22 C-22,6 -4,-2 0,0Z" fill="#d02828" opacity=".93"/>
+          <path d="M0,0 C-10,14 -32,12 -38,-4 C-44,-20 -32,-38 -14,-34 C-2,-30 2,-14 0,0Z" fill="#bc1a1a" opacity=".93"/>
+          <path d="M0,0 C8,-18 28,-22 32,-6 C36,10 22,26 8,22 C-2,20 -4,8 0,0Z" fill="#c82222" opacity=".93"/>
+          <path d="M0,0 C-8,-18 -28,-22 -30,-6 C-32,10 -18,24 -4,18 C6,14 6,4 0,0Z" fill="#bc1a1a" opacity=".93"/>
+          <path d="M0,0 C18,10 22,34 6,44 C-8,52 -28,38 -22,20 C-16,4 -2,-2 0,0Z" fill="#d02828" opacity=".93"/>
+          <!-- inner ring -->
+          <path d="M0,0 C-16,-8 -20,-26 -6,-32 C6,-38 18,-26 14,-14 C10,-4 4,2 0,0Z" fill="#a41414"/>
+          <path d="M0,0 C10,-6 24,-4 24,-16 C24,-26 12,-36 0,-28 C-8,-22 -6,-10 0,0Z" fill="#9c1010"/>
+          <path d="M0,0 C12,6 16,22 4,28 C-8,34 -22,22 -16,10 C-12,0 -2,-2 0,0Z" fill="#a81818"/>
+          <path d="M0,0 C-6,10 -18,10 -22,0 C-26,-10 -16,-22 -4,-16 C4,-12 4,-4 0,0Z" fill="#9c1010"/>
+          <path d="M0,0 C6,-12 18,-14 20,-4 C22,6 12,16 2,12 C-4,10 -4,4 0,0Z" fill="#a81818"/>
+        </g>
+        <ellipse cx="-8" cy="-24" rx="26" ry="16" fill="url(#phl)" opacity=".7" transform="rotate(-22)"/>
+        <circle cx="0" cy="0" r="18" fill="url(#rg1)" opacity=".97"/>
+        <circle cx="0" cy="0" r="12" fill="url(#ctr)"/>
+        <circle cx="-2" cy="-2" r="6" fill="#160101" opacity=".95"/>
+        <ellipse cx="0" cy="24" rx="16" ry="9" fill="#4a7a32" opacity=".95"/>
+        <ellipse cx="17" cy="20" rx="14" ry="7" fill="#5a8a3a" transform="rotate(40 17 20)" opacity=".85"/>
+        <ellipse cx="-17" cy="20" rx="14" ry="7" fill="#5a8a3a" transform="rotate(-40 -17 20)" opacity=".85"/>
+        </g>
+      </g></g>
+
+      <!-- Rose F3 – front right, stem ends at ~274,216 -->
+      <g transform="translate(344,226) rotate(12) scale(0.90)" filter="url(#deepshadow)"><g class="rose-head" style="animation-delay:1.05s">
+        <image class="sunflower-art" href="img/02319%20Sunflower.png" x="-70" y="-70" width="140" height="140" preserveAspectRatio="xMidYMid meet"/>
+        <g class="rose-art">
+        <g opacity=".95">
+          <path d="M0,0 C-30,-14 -38,-44 -18,-58 C-2,-68 20,-56 20,-36 C20,-18 6,-2 0,0Z" fill="url(#rg2)"/>
+          <path d="M0,0 C14,-12 40,-14 46,-34 C52,-54 34,-70 14,-60 C0,-52 -4,-28 0,0Z" fill="url(#rg5)"/>
+          <path d="M0,0 C18,10 24,38 6,52 C-10,64 -32,52 -28,30 C-24,10 -6,0 0,0Z" fill="url(#rg4)"/>
+          <path d="M0,0 C-12,14 -36,16 -44,-2 C-52,-20 -38,-46 -20,-42 C-6,-38 -2,-18 0,0Z" fill="url(#rg3)"/>
+          <path d="M0,0 C10,-22 34,-26 40,-8 C46,10 32,30 12,26 C0,22 -6,8 0,0Z" fill="url(#rg1)"/>
+          <path d="M0,0 C-10,-22 -34,-28 -38,-10 C-42,8 -26,28 -8,22 C4,18 8,6 0,0Z" fill="url(#rg4)"/>
+          <path d="M0,0 C22,12 26,40 8,52 C-8,62 -28,48 -22,28 C-16,10 -2,0 0,0Z" fill="url(#rg5)"/>
+          <path d="M0,0 C-18,18 -42,12 -46,-6 C-50,-24 -36,-46 -16,-40 C-2,-34 0,-14 0,0Z" fill="url(#rg2)"/>
+          <path d="M0,0 C-22,-10 -28,-32 -12,-42 C2,-50 18,-38 14,-22 C10,-8 2,2 0,0Z" fill="#c02020" opacity=".92"/>
+          <path d="M0,0 C10,-8 28,-8 30,-22 C32,-36 18,-46 4,-40 C-4,-34 -4,-16 0,0Z" fill="#b61818" opacity=".92"/>
+          <path d="M0,0 C14,6 18,28 4,38 C-8,46 -26,34 -22,18 C-16,4 -4,-2 0,0Z" fill="#ca2424" opacity=".92"/>
+          <path d="M0,0 C-8,12 -28,10 -34,-4 C-38,-18 -26,-34 -10,-30 C0,-26 4,-12 0,0Z" fill="#b61818" opacity=".92"/>
+          <path d="M0,0 C6,-14 22,-16 24,-4 C26,8 16,20 4,16 C-4,14 -4,4 0,0Z" fill="#c02020" opacity=".92"/>
+          <path d="M0,0 C-4,-14 -18,-18 -20,-6 C-22,6 -10,16 0,12 C6,10 6,4 0,0Z" fill="#b61818" opacity=".92"/>
+          <path d="M0,0 C-14,-6 -18,-22 -6,-28 C4,-34 16,-22 12,-10 C8,-2 2,2 0,0Z" fill="#9e1010"/>
+          <path d="M0,0 C8,-4 20,-4 20,-14 C20,-22 10,-30 0,-24 C-6,-18 -4,-8 0,0Z" fill="#961010"/>
+          <path d="M0,0 C10,4 12,18 2,22 C-8,26 -18,14 -12,6 C-8,-2 -2,-2 0,0Z" fill="#a41414"/>
+          <path d="M0,0 C-4,8 -14,10 -16,2 C-18,-6 -12,-14 -2,-10 C4,-8 4,-2 0,0Z" fill="#961010"/>
+        </g>
+        <ellipse cx="6" cy="-20" rx="22" ry="14" fill="url(#phl)" opacity=".62" transform="rotate(22)"/>
+        <circle cx="0" cy="0" r="16" fill="url(#rg2)" opacity=".97"/>
+        <circle cx="0" cy="0" r="10" fill="url(#ctr)"/>
+        <circle cx="-2" cy="-2" r="5" fill="#1a0101" opacity=".9"/>
+        <ellipse cx="0" cy="22" rx="14" ry="7.5" fill="#4a7a32" opacity=".95"/>
+        <ellipse cx="15" cy="18" rx="12" ry="6" fill="#5a8a3a" transform="rotate(40 15 18)" opacity=".85"/>
+        <ellipse cx="-15" cy="18" rx="12" ry="6" fill="#5a8a3a" transform="rotate(-40 -15 18)" opacity=".85"/>
+        </g>
+      </g></g>
+
+      <!-- ── WRAPPING PAPER (drawn after stems, before bow) ── -->
+      <!-- shadow under wrap -->
+      <ellipse cx="258" cy="505" rx="125" ry="12" fill="rgba(80,20,20,0.18)"/>
+      <!-- back layer -->
+      <polygon points="110,490 410,490 445,570 75,570" fill="#f0b8c8" opacity=".88"/>
+      <!-- mid layer -->
+      <polygon points="122,485 394,485 430,565 90,565" fill="#f8d0df"/>
+      <!-- front layer -->
+      <polygon points="134,480 382,480 415,562 105,562" fill="#fce4ed"/>
+      <!-- top fold highlight -->
+      <polygon points="134,480 382,480 382,492 134,492" fill="rgba(255,255,255,0.45)"/>
+      <!-- diagonal stripe pattern -->
+      <g opacity=".14" stroke="#c0607a" stroke-width="1.4" fill="none">
+        <line x1="152" y1="492" x2="174" y2="568"/>
+        <line x1="174" y1="487" x2="198" y2="566"/>
+        <line x1="200" y1="483" x2="224" y2="564"/>
+        <line x1="226" y1="481" x2="250" y2="563"/>
+        <line x1="252" y1="481" x2="276" y2="563"/>
+        <line x1="278" y1="482" x2="300" y2="563"/>
+        <line x1="302" y1="484" x2="322" y2="564"/>
+        <line x1="324" y1="487" x2="342" y2="565"/>
+        <line x1="344" y1="490" x2="360" y2="566"/>
+      </g>
+      <!-- dot pattern overlay -->
+      <g fill="#d4849c" opacity=".12">
+        <circle cx="190" cy="510" r="3"/><circle cx="216" cy="502" r="2.5"/>
+        <circle cx="240" cy="518" r="3"/><circle cx="268" cy="505" r="2.5"/>
+        <circle cx="292" cy="520" r="3"/><circle cx="318" cy="508" r="2.5"/>
+        <circle cx="342" cy="516" r="3"/>
+        <circle cx="200" cy="535" r="2.5"/><circle cx="230" cy="545" r="3"/>
+        <circle cx="258" cy="536" r="2.5"/><circle cx="284" cy="546" r="3"/>
+        <circle cx="310" cy="535" r="2.5"/><circle cx="332" cy="543" r="3"/>
+      </g>
+
+      <!-- ── BOW ── -->
+      <g transform="translate(259,482)" filter="url(#softglow)">
+        <!-- ribbon tails -->
+        <path d="M-8,6 Q-30,40 -44,30 Q-38,15 -8,6Z" fill="#e090b0" opacity=".8"/>
+        <path d="M8,6 Q30,40 44,30 Q38,15 8,6Z" fill="#e090b0" opacity=".8"/>
+        <!-- left loop -->
+        <path d="M0,0 C-10,-8 -38,-18 -44,-6 C-50,6 -36,22 -18,18 C-8,14 -2,6 0,0Z" fill="#f0a8c8"/>
+        <path d="M0,0 C-8,-6 -30,-14 -34,-4 C-38,6 -26,18 -12,14 C-4,10 -2,4 0,0Z" fill="#e898ba" opacity=".75"/>
+        <!-- right loop -->
+        <path d="M0,0 C10,-8 38,-18 44,-6 C50,6 36,22 18,18 C8,14 2,6 0,0Z" fill="#f0a8c8"/>
+        <path d="M0,0 C8,-6 30,-14 34,-4 C38,6 26,18 12,14 C4,10 2,4 0,0Z" fill="#e898ba" opacity=".75"/>
+        <!-- center knot -->
+        <ellipse cx="0" cy="0" rx="14" ry="10" fill="#f8b8d0"/>
+        <ellipse cx="0" cy="0" rx="8" ry="6" fill="#f0a8c4"/>
+        <circle cx="0" cy="0" r="4" fill="#e898ba"/>
+      </g>
+
+      <!-- baby's breath scattered throughout -->
+      <g fill="white" filter="url(#softglow)">
+        <circle cx="140" cy="242" r="4" opacity=".9"/><circle cx="148" cy="232" r="3" opacity=".85"/>
+        <circle cx="132" cy="252" r="2.5" opacity=".8"/><circle cx="152" cy="224" r="2" opacity=".7"/>
+        <circle cx="125" cy="260" r="3" opacity=".75"/><circle cx="137" cy="268" r="2" opacity=".7"/>
+        <circle cx="382" cy="238" r="4" opacity=".9"/><circle cx="374" cy="228" r="3" opacity=".85"/>
+        <circle cx="390" cy="250" r="2.5" opacity=".8"/><circle cx="370" cy="220" r="2" opacity=".7"/>
+        <circle cx="396" cy="260" r="3" opacity=".75"/><circle cx="388" cy="268" r="2" opacity=".7"/>
+        <circle cx="155" cy="195" r="3.5" opacity=".8"/><circle cx="162" cy="185" r="2.5" opacity=".75"/>
+        <circle cx="150" cy="205" r="2" opacity=".7"/>
+        <circle cx="370" cy="198" r="3.5" opacity=".8"/><circle cx="362" cy="188" r="2.5" opacity=".75"/>
+        <circle cx="376" cy="208" r="2" opacity=".7"/>
+        <circle cx="165" cy="210" r="3"/><circle cx="295" cy="212" r="3"/><circle cx="259" cy="162" r="3.5"/>
+        <circle cx="200" cy="185" r="2.5"/><circle cx="320" cy="185" r="2.5"/>
+        <circle cx="140" cy="256" r="2"/><circle cx="378" cy="252" r="2"/>
+        <circle cx="170" cy="275" r="2"/><circle cx="355" cy="270" r="2"/>
+        <circle cx="118" cy="278" r="3"/><circle cx="400" cy="275" r="3"/>
+        <circle cx="128" cy="244" r="2"/><circle cx="392" cy="240" r="2"/>
+      </g>
+
+    </svg>
+  </div>
+
+  <div class="scroll-hint">
+    scroll down to begin
+    <svg viewBox="0 0 24 24" fill="none" stroke="#b89090" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+  </div>
+</section>
+
+
+<!-- ════════════ SCRAPBOOK ════════════ -->
+<section id="scrapbook">
+  <div class="section-tag">
+    <div class="sticky-note">
+      <span style="font-family:'Lato',sans-serif;font-size:.65rem;color:#b89090;letter-spacing:.05em;">01</span><br>
+      <span style="font-family:'Dancing Script',cursive;font-size:1rem;color:#c96b6b;">scrapbook</span>
+    </div>
+  </div>
+
+  <h2 class="scrapbook-title fade-in">a little <em>scrapbook</em></h2>
+  <p class="scrapbook-subtitle fade-in">moments i never want to forget ♡</p>
+
+  <div class="polaroid-grid">
+    <!-- PHOTO SLOT 1 – replace placeholder div with <img src="..." class="polaroid-img"> -->
+    <div class="polaroid fade-in">
+      <div class="washi washi-1"></div>
+      <div class="polaroid-img-placeholder">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        <img src="img/smile.jpg" alt="">
+      </div>
+      <p class="polaroid-caption">smile so good i can binge watch a picture ♡</p>
+    </div>
+    <div class="polaroid fade-in">
+      <div class="clip"></div>
+      <div class="polaroid-img-placeholder">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        <img src="img/smile of the decade.jpg" alt="">
+      </div>
+      <p class="polaroid-caption">sunshine vibes ✦</p>
+    </div>
+    <div class="polaroid fade-in">
+      <div class="washi washi-2"></div>
+      <div class="polaroid-img-placeholder">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        <img src="img/candid coded.jpg" alt="">
+      </div>
+      <p class="polaroid-caption">candid Shriya</p>
+    </div>
+    <div class="polaroid fade-in">
+      <div class="washi washi-3"></div>
+      <div class="polaroid-img-placeholder">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        <img src="img/pretty sure she was looking for me here.jpg" alt="">
+      </div>
+      <p class="polaroid-caption">Pretty sure she was looking for me here</p>
+    </div>
+    <div class="polaroid fade-in">
+      <div class="clip"></div>
+      <div class="polaroid-img-placeholder">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        <img src="img/wallet wrothy.jpg" alt="">
+      </div>
+      <p class="polaroid-caption">i would keep this in my wallet!!!</p>
+    </div>
+    <div class="polaroid fade-in">
+      <div class="washi washi-1"></div>
+      <div class="polaroid-img-placeholder">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        <img src="img/vanilla icecream.jpg" alt="">
+      </div>
+      <p class="polaroid-caption">Vanilla Ice-cream♡</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════ STARS / KIND WORDS ════════════ -->
+<section id="stars">
+  <p class="stars-hint fade-in">tap the glowing stars & jars<br><span style="font-size:.85rem;opacity:.7">for a little surprise ✨</span></p>
+  <div class="floating-items">
+    <div class="star-item" onclick="showMessage(0)">
+      <svg viewBox="0 0 60 60"><defs><filter id="glow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+        <polygon points="30,5 35,22 53,22 39,33 44,50 30,39 16,50 21,33 7,22 25,22" fill="#ffe060" stroke="#f0c040" stroke-width="1.5" filter="url(#glow)"/>
+      </svg>
+    </div>
+    <div class="jar-item" onclick="showMessage(1)">
+      <svg viewBox="0 0 60 70"><defs><filter id="glow2"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+        <rect x="16" y="10" width="28" height="6" rx="3" fill="#c8b090"/>
+        <rect x="12" y="16" width="36" height="44" rx="8" fill="rgba(200,180,150,.25)" stroke="#c8b090" stroke-width="1.5"/>
+        <ellipse cx="30" cy="50" rx="10" ry="8" fill="#ffd060" opacity=".7" filter="url(#glow2)"/>
+        <line x1="30" y1="42" x2="30" y2="50" stroke="#e8b030" stroke-width="1.5"/>
+        <circle cx="30" cy="40" r="3" fill="#ffc030" opacity=".8"/>
+      </svg>
+    </div>
+    <div class="star-item" onclick="showMessage(2)">
+      <svg viewBox="0 0 50 50"><polygon points="25,4 29,17 44,17 32,26 37,40 25,31 13,40 18,26 6,17 21,17" fill="#fff0b0" stroke="#e8d060" stroke-width="1.2"/></svg>
+    </div>
+    <div class="jar-item" onclick="showMessage(3)">
+      <svg viewBox="0 0 60 70">
+        <rect x="16" y="10" width="28" height="6" rx="3" fill="#c0b0a0"/>
+        <rect x="12" y="16" width="36" height="44" rx="8" fill="rgba(200,180,150,.2)" stroke="#c0b0a0" stroke-width="1.5"/>
+        <ellipse cx="30" cy="50" rx="9" ry="7" fill="#ffb050" opacity=".6" filter="url(#glow2)"/>
+        <line x1="30" y1="42" x2="30" y2="50" stroke="#e09030" stroke-width="1.5"/>
+        <circle cx="30" cy="40" r="3" fill="#ffa030" opacity=".8"/>
+      </svg>
+    </div>
+    <div class="star-item" onclick="showMessage(4)">
+      <svg viewBox="0 0 56 56"><polygon points="28,4 33,19 50,19 36,30 42,46 28,35 14,46 20,30 6,19 23,19" fill="#ffd870" stroke="#e8c050" stroke-width="1.4"/></svg>
+    </div>
+  </div>
+  <div id="messageCard" class="message-card">
+    <p id="messageText"></p>
+    <span class="heart-deco">♡</span>
+  </div>
+  <button class="keep-going-btn" onclick="document.getElementById('journey').scrollIntoView({behavior:'smooth'})">keep going ✨</button>
+</section>
+
+
+<!-- ════════════ JOURNEY ════════════ -->
+<section id="journey">
+  <div class="section-tag">
+    <div class="sticky-note">
+      <span style="font-family:'Lato',sans-serif;font-size:.65rem;color:#b89090;letter-spacing:.05em;">03</span><br>
+      <span style="font-family:'Dancing Script',cursive;font-size:1rem;color:#c96b6b;">our journey</span>
+    </div>
+  </div>
+
+  <h2 class="journey-title fade-in">a few moments <em>worth keeping</em></h2>
+  <p class="journey-sub fade-in">scroll through our story ↓</p>
+
+  <div class="timeline" id="timeline">
+    <div class="timeline-progress" id="timelineProgress"></div>
+
+    <!-- MILESTONE 1 -->
+    <div class="milestone" data-index="0">
+      <div class="milestone-img-wrap">
+        <img src="img/1.jpg" alt="Moment 1 photo" class="milestone-img">
+        <div class="milestone-img-placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width:24px;opacity:.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          add photo here
+        </div>
+      </div>
+      <div class="milestone-dot-col"><div class="milestone-dot"></div></div>
+      <div class="milestone-content">
+        <p class="milestone-num">destination 01</p>
+        <p class="milestone-title">the first hello</p>
+        <p class="milestone-desc">a simple start that turned into something fun — the moment everything quietly changed.</p>
+      </div>
+    </div>
+
+    <!-- MILESTONE 2 -->
+    <div class="milestone" data-index="1">
+      <div class="milestone-img-wrap">
+        <img src="img/poem.jpg" alt="Moment 2 photo" class="milestone-img">
+        <div class="milestone-img-placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width:24px;opacity:.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          add photo here
+        </div>
+      </div>
+      <div class="milestone-dot-col"><div class="milestone-dot" style="border-color:var(--lavender)"></div></div>
+      <div class="milestone-content">
+        <p class="milestone-num">destination 02</p>
+        <p class="milestone-title">First Poem</p>
+        <p class="milestone-desc">Nearly had a panic attack after hitting send but you liked it so i survive to see another day :)</p>
+      </div>
+    </div>
+
+    <!-- MILESTONE 3 -->
+    <div class="milestone" data-index="2">
+      <div class="milestone-img-wrap">
+        <img src="img/mess1.jpg" alt="Moment 3 photo" class="milestone-img">
+        <div class="milestone-img-placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width:24px;opacity:.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          add photo here
+        </div>
+      </div>
+      <div class="milestone-dot-col"><div class="milestone-dot" style="border-color:var(--sky)"></div></div>
+      <div class="milestone-content">
+        <p class="milestone-num">destination 03</p>
+        <p class="milestone-title">Messing up Part-1</p>
+        <p class="milestone-desc">Did not talk for a day and were already missing each other so decide to stay friends</p>
+      </div>
+    </div>
+
+    <!-- MILESTONE 4 -->
+    <div class="milestone" data-index="3">
+      <div class="milestone-img-wrap">
+        <img src="img/u2.jpg" alt="Moment 4 photo" class="milestone-img">
+        <div class="milestone-img-placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width:24px;opacity:.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          add photo here
+        </div>
+      </div>
+      <div class="milestone-dot-col"><div class="milestone-dot" style="border-color:var(--gold)"></div></div>
+      <div class="milestone-content">
+        <p class="milestone-num">destination 04</p>
+        <p class="milestone-title">I like you too</p>
+        <p class="milestone-desc">nervous, excited, and the entire late night conversation has to be a top 5 moment of my life</p>
+      </div>
+    </div>
+
+    <!-- MILESTONE 5 -->
+    <div class="milestone" data-index="4">
+      <div class="milestone-img-wrap">
+        <img src="img/bye.jpg" alt="Moment 5 photo" class="milestone-img">
+        <div class="milestone-img-placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width:24px;opacity:.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          add photo here
+        </div>
+      </div>
+      <div class="milestone-dot-col"><div class="milestone-dot" style="border-color:var(--deep-rose)"></div></div>
+      <div class="milestone-content">
+        <p class="milestone-num">destination 05</p>
+        <p class="milestone-title">a quiet afternoon</p>
+        <p class="milestone-desc">out of nowhere from this is so perfect to we should just block each other</p>
+      </div>
+    </div>
+
+    <!-- MILESTONE 6 -->
+    <div class="milestone" data-index="5">
+      <div class="milestone-img-wrap">
+        <img src="img/alot.jpg" alt="Moment 6 photo" class="milestone-img">
+        <div class="milestone-img-placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width:24px;opacity:.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          add photo here
+        </div>
+      </div>
+      <div class="milestone-dot-col"><div class="milestone-dot" style="border-color:var(--lavender)"></div></div>
+      <div class="milestone-content">
+        <p class="milestone-num">destination 06</p>
+        <p class="milestone-title">I like you alot!!!!</p>
+        <p class="milestone-desc">Finally this girl saidd it oh my godddd</p>
+      </div>
+    </div>
+
+  </div><!-- /timeline -->
+</section>
+
+
+<!-- ════════════ LETTER ════════════ -->
+<section id="letter-section">
+  <div class="letter-sticky-notes" aria-hidden="true">
+    <div class="letter-sticky-note a">Some people become part of your routine, but very few become part of who you are. Somehow, you did both.</div>
+    <div class="letter-sticky-note b">You’ve given me moments, smiles, and memories that I know time won’t be able to take away.</div>
+    <div class="letter-sticky-note c">You mean more than numbers, grades, attention, achievements, or failures ever could.</div>
+  </div>
+  <div class="section-tag">
+    <div class="sticky-note">
+      <span style="font-family:'Lato',sans-serif;font-size:.65rem;color:#b89090;letter-spacing:.05em;">04</span><br>
+      <span style="font-family:'Dancing Script',cursive;font-size:1rem;color:#c96b6b;">a letter for you</span>
+    </div>
+  </div>
+
+  <p class="letter-intro fade-in">you made it to the end ♡</p>
+  <h2 class="letter-you-made-it fade-in">something <em>special</em> waits inside…</h2>
+
+  <div class="envelope-wrap fade-in" id="envelope" onclick="openEnvelope()" title="tap to open">
+    <div class="envelope-body">
+      <div class="env-left"></div>
+      <div class="env-right"></div>
+      <div class="env-bottom"></div>
+      <div class="env-top"></div>
+      <div class="wax-seal">✦</div>
+    </div>
+  </div>
+
+  <p class="tap-hint" id="tapHint">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 11V6a2 2 0 00-2-2 2 2 0 00-2 2 2 2 0 00-2-2 2 2 0 00-2 2v5"/><path d="M14 10a2 2 0 012 2v2a6 6 0 01-12 0v-3a2 2 0 012-2 2 2 0 012 2"/></svg>
+    tap the envelope to open
+  </p>
+
+  <p class="footer-note">made with way too much time and way too many overthinking sessions 🌸</p>
+</section>
+
+
+<!-- ════════════ LETTER MODAL ════════════ -->
+<div id="letter-modal" onclick="handleModalClick(event)">
+  <div class="letter-modal-inner" id="letterModalInner">
+    <button class="letter-close" onclick="closeModal()" title="close">✕</button>
+
+    <div class="letter-content">
+      <!--
+        ╔══════════════════════════════════════╗
+        ║  EDIT YOUR LETTER BELOW ↓            ║
+        ╚══════════════════════════════════════╝
+      -->
+      <span class="letter-dear">Dear Shriyaaaa,</span>
+      Since You like Love letters!!!! <br>
+      Tt's been 8 months and from the moment i saw you on Sherin's reel till the moment you are reading this have been nothing less than a fever dream . It was a emotional rollercoaster for both of us and i would do every single thing again if i had to that lead us here.  
+
+      <br><br>
+      I am not going to use lot of "love" cause you're enough sad for being able to say it yet. Just know i like you alot and I am not the most perfect person but i am sure I want to be. i dont know how the date is gonna go if i do something stupid please bare with me:) also you know you overthink alot for someone as pretty as you!  
+
+      <br><br>
+      Thank you for being exactly who you are — for the laughs, the conversations, the moments that felt like they belong in a romcom film.
+
+      <br><br>
+      Regardless of what happens further i want you to know it was all worth it to me.
+
+      <div class="letter-deco-line">✦ ♡ ✦</div>
+
+      <span class="letter-sign">with love, always ♡<br>Tanuj</span>
+      <!--
+        ╔══════════════════════════════════════╗
+        ║  END OF LETTER                       ║
+        ╚══════════════════════════════════════╝
+      -->
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════ JS ════════════ -->
+<script>
+// ── PETAL RAIN ──
+const canvas = document.getElementById('petal-canvas');
+const ctx    = canvas.getContext('2d');
+let petals   = [], W, H;
+function resize(){ W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+window.addEventListener('resize', resize); resize();
+const COLORS = ['#f5b8c8','#f8cdd8','#fde8ec','#f0c0d0','#ffd8e0','#e8c8f0'];
+function mkPetal(){
+  return { x:Math.random()*W, y:-20, size:4+Math.random()*7, color:COLORS[Math.random()*COLORS.length|0],
+    speed:.5+Math.random()*1.2, drift:(Math.random()-.5)*.8, rot:Math.random()*Math.PI*2,
+    rotSpeed:(Math.random()-.5)*.04, opacity:.4+Math.random()*.5,
+    waver:Math.random()*Math.PI*2, waverSpeed:.02+Math.random()*.03 };
+}
+function drawP(p){
+  ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot);
+  ctx.globalAlpha=p.opacity; ctx.fillStyle=p.color;
+  ctx.beginPath(); ctx.ellipse(0,0,p.size,p.size*1.6,0,0,Math.PI*2); ctx.fill(); ctx.restore();
+}
+(function loop(){
+  ctx.clearRect(0,0,W,H);
+  if(petals.length<28 && Math.random()<.08) petals.push(mkPetal());
+  petals=petals.filter(p=>p.y<H+30);
+  for(const p of petals){ p.waver+=p.waverSpeed; p.x+=p.drift+Math.sin(p.waver)*.5; p.y+=p.speed; p.rot+=p.rotSpeed; drawP(p); }
+  requestAnimationFrame(loop);
+})();
+
+// ── STAR MESSAGES ──
+const messages=[
+  "Writing poems for you is hard because you are a poem yourself",
+  "Talking to you feels like finding my favorite song unexpectedly playing.",
+  "You overthink a lot for someone as pretty as you.",
+  "I hope this made you smile so much your parents start questioning.",
+  "If I had to gather every beautiful thing in existence, I'd just pack you"
+];
+function showMessage(i){
+  const card=document.getElementById('messageCard');
+  document.getElementById('messageText').textContent=messages[i];
+  card.classList.remove('show'); void card.offsetWidth; card.classList.add('show');
+  card.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+// ── ENVELOPE + LETTER MODAL ──
+let envOpened=false;
+function openEnvelope(){
+  if(envOpened) return;
+  envOpened=true;
+  const env=document.getElementById('envelope');
+  env.classList.add('open');
+  document.getElementById('tapHint').textContent='✦  read your letter below  ✦';
+  // small petal burst
+  burstAt(env);
+  // open modal after flap animation
+  setTimeout(()=>{ document.getElementById('letter-modal').classList.add('show'); }, 700);
+}
+function closeModal(){
+  document.getElementById('letter-modal').classList.remove('show');
+}
+function handleModalClick(e){
+  if(e.target===document.getElementById('letter-modal')) closeModal();
+}
+// ESC key
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeModal(); });
+
+function burstAt(el){
+  const rect=el.getBoundingClientRect();
+  const cx=rect.left+rect.width/2, cy=rect.top+rect.height/2;
+  for(let i=0;i<28;i++){
+    setTimeout(()=>{
+      const d=document.createElement('div');
+      Object.assign(d.style,{position:'fixed',left:cx+'px',top:cy+'px',
+        width:'8px',height:'8px',borderRadius:'50%',
+        background:COLORS[Math.random()*COLORS.length|0],
+        pointerEvents:'none',zIndex:'1998',transform:'translate(-50%,-50%)',
+        transition:'transform 1s ease-out,opacity 1s ease-out'});
+      document.body.appendChild(d);
+      const ang=Math.random()*Math.PI*2, dist=60+Math.random()*130;
+      requestAnimationFrame(()=>{
+        d.style.transform=`translate(calc(-50% + ${Math.cos(ang)*dist}px),calc(-50% + ${Math.sin(ang)*dist}px))`;
+        d.style.opacity='0';
+      });
+      setTimeout(()=>d.remove(),1100);
+    },i*28);
+  }
+}
+
+// ── SCROLL FADE-INS ──
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+},{threshold:.15});
+document.querySelectorAll('.fade-in').forEach(el=>io.observe(el));
+
+// ── JOURNEY SCROLL PROGRESS ──
+const timeline      = document.getElementById('timeline');
+const progressBar   = document.getElementById('timelineProgress');
+const milestones    = Array.from(document.querySelectorAll('.milestone'));
+const totalMS       = milestones.length;
+
+// If milestone images have a src, hide placeholders nicely
+document.querySelectorAll('.milestone-img-wrap').forEach(wrap => {
+  const img = wrap.querySelector('img.milestone-img');
+  if (!img) return;
+  const src = (img.getAttribute('src') || '').trim();
+  if (src.length > 0) wrap.classList.add('has-img');
+});
+
+// Scrapbook polaroids: if an image is present inside placeholder, style it properly
+document.querySelectorAll('.polaroid-img-placeholder').forEach(ph => {
+  const img = ph.querySelector('img');
+  if (!img) return;
+  const src = (img.getAttribute('src') || '').trim();
+  if (src.length === 0) return;
+  ph.classList.add('has-img');
+  ph.closest('.polaroid')?.classList.add('has-img');
+});
+
+function updateJourney(){
+  if(!timeline) return;
+  const tRect = timeline.getBoundingClientRect();
+  const tH    = timeline.offsetHeight;
+  // how far we've scrolled into the timeline (0..1)
+  const scrolled = Math.max(0, Math.min(1, (-tRect.top + window.innerHeight * 0.55) / tH));
+  progressBar.style.height = (scrolled * 100) + '%';
+
+  milestones.forEach((m, i) => {
+    const mRect = m.getBoundingClientRect();
+    const mMid  = mRect.top + mRect.height / 2;
+    const trigger = window.innerHeight * 0.62;
+
+    if(mMid < trigger){
+      // fully passed — done
+      m.classList.remove('active');
+      m.classList.add('done');
+    } else if(mMid < window.innerHeight * 0.75){
+      // currently entering — show loading ring
+      m.classList.add('active');
+      m.classList.remove('done');
+    } else {
+      m.classList.remove('active','done');
+    }
+  });
+}
+
+window.addEventListener('scroll', updateJourney, {passive:true});
+updateJourney();
+</script>
+</body>
+</html>
